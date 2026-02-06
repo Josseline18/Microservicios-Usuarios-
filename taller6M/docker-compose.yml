@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+
+  api:
+    image: fastapi-taller6m
+    container_name: taller6m_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: fastapi dev main.py --host 0.0.0.0 --port 8000
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5678:5672"
+      - "15678:15672"
